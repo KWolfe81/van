@@ -1,0 +1,49 @@
+name: "VanTurtle Fan Controller"
+description: "Controls VanTurtle I2C fan controllers (RJ45/RJ11) and exposes them to Home Assistant via MQTT autodiscovery."
+version: "1.0.0"
+slug: "vanturtle_fan"
+url: "https://vanturtle.com"
+arch:
+  - aarch64
+  - armv7
+  - amd64
+
+startup: application
+boot: auto
+
+# I2C device access
+devices:
+  - /dev/i2c-0
+  - /dev/i2c-1
+  - /dev/i2c-2
+
+options:
+  i2c_bus: 1
+  i2c_address: 39
+  mqtt_host: "core-mosquitto"
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
+  fan1_enabled: true
+  fan1_name: "Fan 1"
+  fan1_type: "rj45"
+  fan2_enabled: false
+  fan2_name: "Fan 2"
+  fan2_type: "rj11"
+
+schema:
+  i2c_bus: int(0,10)
+  i2c_address: int(8,119)
+  mqtt_host: str
+  mqtt_port: int(1,65535)
+  mqtt_username: str?
+  mqtt_password: str?
+  fan1_enabled: bool
+  fan1_name: str
+  fan1_type: "list(rj45|rj11)"
+  fan2_enabled: bool
+  fan2_name: str
+  fan2_type: "list(rj45|rj11)"
+
+map:
+  - share:rw

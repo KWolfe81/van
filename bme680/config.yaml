@@ -1,0 +1,9 @@
+name: "I2C BME680"
+version: "1.0.0"
+slug: "i2c_test"
+description: "BME680 sensor to MQTT"
+arch:
+  - aarch64
+devices:
+  - /dev/i2c-1
+init: false
